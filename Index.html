@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TG Marketing – Zambia's Digital Marketplace</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --primary:#FF4D00;--secondary:#7C3AED;--accent:#FACC15;--teal:#0EA5E9;
+  --dark:#0F0F0F;--dark2:#1A1A2E;--surface:#1E1E3A;--card:#252545;
+  --border:rgba(255,255,255,.1);--text:#F1F5F9;--muted:#94A3B8;
+  --green:#10B981;--danger:#EF4444;--warn:#F59E0B;
+  --grad1:linear-gradient(135deg,#FF4D00,#7C3AED);
+  --grad2:linear-gradient(135deg,#7C3AED,#0EA5E9);
+  --grad3:linear-gradient(135deg,#FACC15,#FF4D00);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;}
+body{font-family:"DM Sans",sans-serif;background:var(--dark2);color:var(--text);font-size:15px;line-height:1.6;}
+::-webkit-scrollbar{width:5px;}::-webkit-scrollbar-track{background:var(--dark2);}::-webkit-scrollbar-thumb{background:var(--primary);border-radius:4px;}
+
+/* HEADER */
+header{position:sticky;top:0;z-index:500;background:rgba(15,15,15,.96);backdrop-filter:blur(16px);border-bottom:1px solid var(--border);}
+.hdr{display:flex;align-items:center;justify-content:space-between;height:66px;padding:0 5%;gap:12px;}
+.logo{display:flex;align-items:center;gap:10px;cursor:pointer;}
+.logo-mark{width:38px;height:38px;background:var(--grad1);border-radius:10px;display:grid;place-items:center;font-family:"Syne",sans-serif;font-size:17px;font-weight:800;color:#fff;}
+.logo-name{font-family:"Syne",sans-serif;font-size:18px;font-weight:800;color:#fff;}
+.logo-name span{color:var(--accent);}
+.hnav{display:flex;align-items:center;gap:3px;flex-wrap:wrap;}
+.nl{color:var(--muted);font-size:13px;font-weight:500;padding:7px 12px;border-radius:8px;transition:all .2s;cursor:pointer;white-space:nowrap;}
+.nl:hover,.nl.active{color:#fff;background:rgba(255,255,255,.08);}
+.btn{display:inline-flex;align-items:center;gap:6px;padding:9px 18px;border-radius:10px;font-size:13px;font-weight:600;cursor:pointer;border:none;transition:all .18s;}
+.btn:active{transform:scale(.97);}
+.btn-p{background:var(--grad1);color:#fff;box-shadow:0 4px 18px rgba(255,77,0,.3);}
+.btn-p:hover{box-shadow:0 6px 26px rgba(255,77,0,.5);transform:translateY(-1px);}
+.btn-o{background:transparent;color:#fff;border:1.5px solid rgba(255,255,255,.2);}
+.btn-o:hover{border-color:#fff;background:rgba(255,255,255,.06);}
+.btn-g{background:var(--green);color:#fff;}
+.btn-d{background:var(--danger);color:#fff;}
+.btn-a{background:var(--accent);color:#0F0F0F;font-weight:700;}
+.btn-t{background:var(--teal);color:#fff;}
+.btn-sm{padding:6px 12px;font-size:12px;}
+.btn-bl{width:100%;justify-content:center;}
+
+/* PAGES */
+.page{display:none;}.page.active{display:block;}
+
+/* TICKER */
+.ticker{background:var(--primary);padding:7px 0;overflow:hidden;}
+.tick-inner{display:flex;animation:tick 35s linear infinite;white-space:nowrap;}
+.tick-inner span{font-size:12px;font-weight:700;letter-spacing:.4px;padding:0 28px;color:#fff;}
+@keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+
+/* HERO */
+.hero{padding:72px 5% 50px;text-align:center;position:relative;overflow:hidden;}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 30% 50%,rgba(124,58,237,.18) 0%,transparent 60%),radial-gradient(ellipse at 70% 50%,rgba(255,77,0,.13) 0%,transparent 60%);pointer-events:none;}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:rgba(255,77,0,.15);border:1px solid rgba(255,77,0,.3);color:var(--primary);font-size:11px;font-weight:700;letter-spacing:.8px;text-transform:uppercase;padding:5px 14px;border-radius:20px;margin-bottom:22px;}
+.hero h1{font-family:"Syne",sans-serif;font-size:clamp(32px,5.5vw,68px);font-weight:800;line-height:1.1;margin-bottom:18px;}
+.gr{background:var(--grad1);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+.hero p{font-size:17px;color:var(--muted);max-width:520px;margin:0 auto 32px;}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;}
+.hstats{display:flex;gap:36px;justify-content:center;margin-top:50px;flex-wrap:wrap;}
+.hstat .n{font-family:"Syne",sans-serif;font-size:30px;font-weight:800;}
+.hstat .l{font-size:12px;color:var(--muted);}
+
+/* CARDS */
+.card{background:var(--card);border:1px solid var(--border);border-radius:16px;padding:20px;}
+.card-title{font-family:"Syne",sans-serif;font-size:16px;font-weight:800;margin-bottom:14px;display:flex;align-items:center;gap:8px;}
+
+/* FEATURED */
+.feat-track{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none;}
+.feat-track::-webkit-scrollbar{display:none;}
+.feat-card{min-width:280px;background:var(--card);border:1.5px solid rgba(255,77,0,.3);border-radius:16px;overflow:hidden;scroll-snap-align:start;flex-shrink:0;cursor:pointer;transition:transform .2s;}
+.feat-card:hover{transform:translateY(-3px);}
+.feat-img{height:150px;display:flex;align-items:center;justify-content:center;font-size:52px;background:linear-gradient(135deg,var(--surface),var(--card));overflow:hidden;}
+.feat-img img{width:100%;height:100%;object-fit:cover;}
+.feat-body{padding:13px 14px;}
+.feat-badge{background:var(--grad3);color:#0F0F0F;font-size:10px;font-weight:800;padding:3px 8px;border-radius:20px;margin-bottom:5px;display:inline-block;}
+.feat-price{font-family:"Syne",sans-serif;font-size:17px;font-weight:800;color:var(--accent);}
+
+/* CATEGORIES */
+.cat-strip{overflow-x:auto;scrollbar-width:none;}
+.cat-strip::-webkit-scrollbar{display:none;}
+.cat-row{display:flex;gap:9px;min-width:max-content;}
+.cat-chip{display:flex;align-items:center;gap:7px;padding:8px 15px;border-radius:30px;border:1.5px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;white-space:nowrap;}
+.cat-chip:hover,.cat-chip.active{border-color:var(--primary);background:rgba(255,77,0,.12);color:var(--primary);}
+
+/* LISTINGS */
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(252px,1fr));gap:17px;}
+.acard{background:var(--card);border:1px solid var(--border);border-radius:16px;overflow:hidden;transition:transform .2s,box-shadow .2s;cursor:pointer;}
+.acard:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,.4);}
+.acard-img{width:100%;height:190px;display:flex;align-items:center;justify-content:center;font-size:52px;background:var(--surface);overflow:hidden;position:relative;}
+.acard-img img{width:100%;height:100%;object-fit:cover;}
+.img-badge{position:absolute;top:9px;left:9px;}
+.reached-badge{position:absolute;top:9px;right:9px;background:rgba(0,0,0,.7);color:#fff;font-size:10px;font-weight:700;padding:3px 7px;border-radius:20px;display:flex;align-items:center;gap:4px;}
+.acard-body{padding:12px 14px;}
+.acat{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:5px;}
+.atitle{font-size:14px;font-weight:700;margin-bottom:4px;}
+.aprice{font-family:"Syne",sans-serif;font-size:17px;font-weight:800;color:var(--accent);margin-bottom:7px;}
+.ameta{font-size:11px;color:var(--muted);display:flex;justify-content:space-between;}
+.ashare{display:flex;gap:5px;margin-top:9px;}
+.sbtn{width:27px;height:27px;border-radius:6px;border:none;cursor:pointer;font-size:11px;display:grid;place-items:center;color:#fff;transition:transform .15s;}
+.sbtn:hover{transform:scale(1.15);}
+.bh{background:var(--accent);color:#0F0F0F;font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;}
+.bb{background:var(--teal);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;}
+.bn{background:var(--green);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;}
+.bo{background:var(--secondary);color:#fff;font-size:10px;font-weight:800;padding:2px 7px;border-radius:20px;}
+.empty-st{text-align:center;padding:56px 20px;color:var(--muted);grid-column:1/-1;}
+
+/* MODAL */
+.mbg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.78);z-index:600;align-items:center;justify-content:center;padding:14px;backdrop-filter:blur(4px);}
+.mbg.open{display:flex;}
+.modal{background:var(--card);border:1px solid var(--border);border-radius:20px;width:100%;max-width:660px;max-height:92vh;overflow-y:auto;position:relative;}
+.mclosebtn{position:sticky;top:10px;float:right;margin:10px 10px 0 0;background:rgba(0,0,0,.6);border:none;color:#fff;width:32px;height:32px;border-radius:50%;font-size:16px;cursor:pointer;display:grid;place-items:center;z-index:10;}
+.mimg{width:100%;height:250px;display:flex;align-items:center;justify-content:center;font-size:70px;background:var(--surface);border-radius:16px 16px 0 0;overflow:hidden;}
+.mimg img{width:100%;height:100%;object-fit:cover;}
+.mbody{padding:20px 22px 26px;}
+.mtitle{font-family:"Syne",sans-serif;font-size:21px;font-weight:800;margin-bottom:6px;}
+.mprice{font-size:25px;font-weight:800;color:var(--accent);margin-bottom:12px;}
+.mdesc{color:var(--muted);line-height:1.75;margin-bottom:16px;font-size:14px;}
+.seller-c{background:var(--surface);border-radius:12px;padding:13px 15px;margin-bottom:16px;display:flex;align-items:center;gap:13px;flex-wrap:wrap;}
+.sav{width:44px;height:44px;border-radius:10px;background:var(--grad1);display:grid;place-items:center;font-size:19px;font-weight:800;color:#fff;font-family:"Syne",sans-serif;flex-shrink:0;}
+.enq-f{background:var(--surface);border-radius:12px;padding:15px;margin-bottom:16px;}
+.enq-f h4{font-size:12px;font-weight:700;margin-bottom:11px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+.enq-f input,.enq-f textarea{width:100%;background:var(--card);border:1.5px solid var(--border);border-radius:8px;padding:8px 12px;font-size:13px;color:var(--text);font-family:inherit;outline:none;margin-bottom:9px;}
+.enq-f input:focus,.enq-f textarea:focus{border-color:var(--primary);}
+.shr-row{display:flex;gap:8px;flex-wrap:wrap;}
+.shr-b{display:flex;align-items:center;gap:6px;padding:9px 13px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer;border:none;color:#fff;transition:transform .15s;}
+.shr-b:hover{transform:scale(1.04);}
+
+/* REACH COUNTER */
+.reach-box{background:linear-gradient(135deg,rgba(124,58,237,.2),rgba(255,77,0,.15));border:1px solid rgba(124,58,237,.3);border-radius:12px;padding:14px 16px;margin-bottom:16px;}
+.reach-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;}
+.reach-item{text-align:center;}
+.reach-n{font-family:"Syne",sans-serif;font-size:18px;font-weight:800;color:var(--accent);}
+.reach-l{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;}
+
+/* FORMS */
+.fg{display:flex;flex-direction:column;gap:6px;margin-bottom:13px;}
+.fg label{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);}
+.fg input,.fg select,.fg textarea{background:var(--surface);border:1.5px solid var(--border);border-radius:9px;padding:10px 13px;font-size:14px;color:var(--text);font-family:inherit;outline:none;transition:border-color .2s;}
+.fg input:focus,.fg select:focus,.fg textarea:focus{border-color:var(--primary);}
+.fg select option{background:var(--surface);}
+.f2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.slabel{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.6px;color:var(--primary);margin:18px 0 10px;padding-top:4px;border-top:1px solid var(--border);}
+.plan-g{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin-top:8px;}
+.plan-c{background:var(--surface);border:2px solid var(--border);border-radius:12px;padding:13px;cursor:pointer;text-align:center;transition:all .2s;}
+.plan-c.sel,.plan-c:hover{border-color:var(--primary);background:rgba(255,77,0,.1);}
+.plan-n{font-weight:800;font-size:14px;margin-bottom:3px;}
+.plan-p{font-family:"Syne",sans-serif;font-size:19px;font-weight:800;color:var(--accent);}
+.plan-f{font-size:11px;color:var(--muted);margin-top:5px;line-height:1.8;}
+.soc-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.soc-o{display:flex;align-items:center;gap:6px;background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;}
+.soc-o.chk{border-color:var(--primary);background:rgba(255,77,0,.12);}
+.img-up{background:var(--surface);border:2px dashed var(--border);border-radius:12px;padding:26px;text-align:center;cursor:pointer;transition:border-color .2s;}
+.img-up:hover{border-color:var(--primary);}
+.img-prev{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;}
+.ithumb{position:relative;width:74px;height:74px;}
+.ithumb img{width:74px;height:74px;border-radius:8px;object-fit:cover;border:2px solid var(--border);}
+.irem{position:absolute;top:-5px;right:-5px;background:var(--danger);color:#fff;border:none;border-radius:50%;width:19px;height:19px;font-size:10px;cursor:pointer;display:grid;place-items:center;}
+.btn-row{display:flex;gap:11px;flex-wrap:wrap;margin-top:20px;}
+
+/* AUTH MODAL */
+.atabs{display:flex;background:var(--surface);border-radius:10px;padding:3px;gap:3px;margin-bottom:18px;}
+.atab{flex:1;padding:9px;border:none;border-radius:7px;font-size:13px;font-weight:600;cursor:pointer;background:transparent;color:var(--muted);transition:all .2s;}
+.atab.active{background:var(--card);color:#fff;}
+
+/* MY ADS */
+.myad-row{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:13px 17px;display:flex;align-items:center;gap:15px;margin-bottom:11px;flex-wrap:wrap;}
+.exp-bar{height:4px;background:var(--surface);border-radius:4px;margin-top:5px;overflow:hidden;}
+.exp-fill{height:100%;border-radius:4px;transition:width .3s;}
+
+/* REPORTS */
+.rep-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin-bottom:22px;}
+.rep-stat{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:16px 18px;border-top:3px solid var(--primary);}
+.rep-stat.tl{border-top-color:var(--teal);}
+.rep-stat.gn{border-top-color:var(--green);}
+.rep-stat.ac{border-top-color:var(--accent);}
+.rep-stat.sc{border-top-color:var(--secondary);}
+.rsl{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);margin-bottom:5px;}
+.rsv{font-family:"Syne",sans-serif;font-size:24px;font-weight:800;}
+.rssub{font-size:11px;color:var(--muted);margin-top:3px;}
+.chart-bar-wrap{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:12px;}
+.chart-bar-col{display:flex;flex-direction:column;align-items:center;gap:4px;flex:1;}
+.chart-bar{width:100%;border-radius:4px 4px 0 0;background:var(--grad1);min-height:4px;transition:height .4s;}
+.chart-label{font-size:9px;color:var(--muted);text-align:center;}
+.chart-val{font-size:9px;font-weight:700;color:var(--accent);}
+
+/* PAYMENT */
+.pay-steps{display:flex;gap:8px;margin-bottom:20px;flex-wrap:wrap;}
+.pay-step{flex:1;min-width:120px;background:var(--surface);border:1.5px solid var(--border);border-radius:10px;padding:12px;text-align:center;font-size:13px;font-weight:600;cursor:pointer;transition:all .2s;}
+.pay-step.active{border-color:var(--primary);background:rgba(255,77,0,.12);color:var(--primary);}
+.pay-step .psi{font-size:22px;margin-bottom:5px;}
+.momo-box{background:var(--surface);border-radius:14px;padding:20px;border:1.5px solid var(--border);}
+.momo-providers{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0;}
+.momo-opt{display:flex;align-items:center;gap:8px;padding:10px 14px;border-radius:9px;border:1.5px solid var(--border);cursor:pointer;font-size:13px;font-weight:600;transition:all .2s;background:var(--card);}
+.momo-opt.sel{border-color:var(--green);background:rgba(16,185,129,.12);}
+
+/* PROMO EMAILS */
+.promo-temp{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:16px;margin-bottom:12px;display:flex;align-items:flex-start;gap:14px;}
+.pt-icon{font-size:28px;flex-shrink:0;}
+.pt-info h4{font-size:14px;font-weight:700;margin-bottom:4px;}
+.pt-info p{font-size:12px;color:var(--muted);line-height:1.6;}
+
+/* SUBS */
+.sub-card{background:var(--card);border:1.5px solid var(--border);border-radius:14px;padding:18px;text-align:center;transition:all .2s;}
+.sub-card:hover,.sub-card.sel{border-color:var(--primary);}
+.sub-price{font-family:"Syne",sans-serif;font-size:26px;font-weight:800;color:var(--accent);margin:8px 0;}
+.sub-feat{font-size:12px;color:var(--muted);line-height:2;text-align:left;margin-top:10px;}
+
+/* ADMIN */
+.atable{width:100%;border-collapse:collapse;}
+.atable th{background:var(--surface);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.5px;color:var(--muted);padding:9px 11px;text-align:left;border-bottom:1px solid var(--border);}
+.atable td{padding:10px 11px;border-bottom:1px solid var(--border);font-size:13px;}
+.atable tr:hover td{background:rgba(255,255,255,.02);}
+
+/* HOW */
+.how-g{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:18px;margin-top:28px;}
+.how-c{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px 20px;text-align:center;}
+.how-i{font-size:33px;margin-bottom:11px;}
+.how-n{font-size:11px;font-weight:800;color:var(--primary);letter-spacing:1px;text-transform:uppercase;margin-bottom:5px;}
+.how-t{font-size:14px;font-weight:700;margin-bottom:7px;}
+.how-d{font-size:13px;color:var(--muted);line-height:1.6;}
+
+/* OWN ADS SECTION */
+.own-banner{background:linear-gradient(135deg,#FF4D00,#7C3AED);border-radius:16px;padding:24px 28px;margin-bottom:22px;position:relative;overflow:hidden;}
+.own-banner::after{content:"TG";position:absolute;right:-10px;top:-20px;font-family:"Syne",sans-serif;font-size:120px;font-weight:800;color:rgba(255,255,255,.07);pointer-events:none;}
+
+/* NOTIFICATION DOT */
+.notif-dot{width:8px;height:8px;background:var(--danger);border-radius:50%;display:inline-block;margin-left:4px;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:.4;}}
+
+/* FOOTER */
+footer{background:var(--dark);border-top:1px solid var(--border);padding:38px 5% 20px;}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:26px;margin-bottom:26px;}
+.fb p{color:var(--muted);font-size:13px;margin-top:10px;line-height:1.7;}
+.fc h4{font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.7px;color:var(--muted);margin-bottom:12px;}
+.fc a{display:block;color:var(--muted);text-decoration:none;font-size:13px;margin-bottom:7px;cursor:pointer;transition:color .2s;}
+.fc a:hover{color:var(--text);}
+.fbot{border-top:1px solid var(--border);padding-top:16px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:12px;color:var(--muted);}
+.soci{width:33px;height:33px;border-radius:8px;border:1px solid var(--border);display:grid;place-items:center;font-size:14px;cursor:pointer;transition:all .2s;}
+.soci:hover{border-color:var(--primary);background:rgba(255,77,0,.15);}
+
+/* WA FLOAT */
+.wa-f{position:fixed;bottom:26px;right:26px;z-index:400;width:54px;height:54px;background:#25D366;border-radius:50%;display:grid;place-items:center;font-size:25px;cursor:pointer;box-shadow:0 6px 22px rgba(37,211,102,.4);transition:transform .2s;text-decoration:none;}
+.wa-f:hover{transform:scale(1.1);}
+.wa-tip{position:absolute;right:64px;background:var(--card);border:1px solid var(--border);border-radius:8px;padding:6px 11px;font-size:12px;font-weight:600;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .2s;}
+.wa-f:hover .wa-tip{opacity:1;}
+
+/* TOAST */
+.toast{position:fixed;bottom:96px;right:26px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:12px 17px;font-size:14px;font-weight:600;display:flex;align-items:center;gap:8px;z-index:700;transform:translateY(60px);opacity:0;transition:all .3s;pointer-events:none;max-width:300px;}
+.toast.show{transform:translateY(0);opacity:1;}
+
+/* PRICE FILTER */
+.pf-input{background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:7px 10px;font-size:13px;color:var(--text);width:90px;outline:none;font-family:inherit;}
+.pf-input:focus{border-color:var(--primary);}
+
+@media(max-width:768px){
+  .fgrid{grid-template-columns:1fr 1fr;}
+  .f2{grid-template-columns:1fr;}
+  .plan-g{grid-template-columns:1fr;}
+  .hnav .nl:not(.always){display:none;}
+  .reach-grid{grid-template-columns:repeat(2,1fr);}
+}
+</style>
+</head>
+<body>
+<div class="toast" id="toast"></div>
+<a class="wa-f" href="https://wa.me/260973292533?text=Hi TG Marketing!" target="_blank"><span class="wa-tip">Chat with us</span>💬</a>
+
+<!-- HEADER -->
+<header>
+<div class="hdr">
+  <div class="logo" onclick="goPage('home')"><div class="logo-mark">TG</div><div class="logo-name">TG <span>Marketing</span></div></div>
+  <nav class="hnav">
+    <span class="nl always active" onclick="goPage('home')">🏠 Browse</span>
+    <span class="nl" onclick="needAuth('post')">📣 Post Ad</span>
+    <span class="nl" onclick="needAuth('myads')">📋 My Ads</span>
+    <span class="nl" onclick="goPage('reports')">📊 Reports</span>
+    <span class="nl" onclick="goPage('how')">ℹ️ How It Works</span>
+  </nav>
+  <div style="display:flex;gap:8px;align-items:center;" id="hdrAuth"></div>
+</div>
+</header>
+
+<div class="ticker"><div class="tick-inner">
+  <span>📱 Phones</span><span>🚗 Cars</span><span>👗 Fashion</span><span>💻 Electronics</span><span>🏠 Property</span><span>🛋️ Furniture</span><span>📸 Cameras</span><span>🎮 Gaming</span><span>🔧 Tools</span>
+  <span>📱 Phones</span><span>🚗 Cars</span><span>👗 Fashion</span><span>💻 Electronics</span><span>🏠 Property</span><span>🛋️ Furniture</span><span>📸 Cameras</span><span>🎮 Gaming</span><span>🔧 Tools</span>
+</div></div>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+<section class="hero">
+  <div class="eyebrow">🇿🇲 Zambia's #1 Digital Marketplace</div>
+  <h1>Buy. Sell. <span class="gr">Advertise Anything.</span></h1>
+  <p>Post products, reach thousands of buyers, share across all social platforms — all in one place.</p>
+  <div class="hero-btns">
+    <button class="btn btn-p" style="font-size:15px;padding:12px 26px;" onclick="needAuth('post')">📣 Post Your Ad Free</button>
+    <button class="btn btn-o" style="font-size:15px;padding:12px 26px;" onclick="goPage('how')">How It Works</button>
+  </div>
+  <div class="hstats">
+    <div class="hstat"><div class="n gr" id="stL">0</div><div class="l">Active Listings</div></div>
+    <div class="hstat"><div class="n gr" id="stS">0</div><div class="l">Sellers</div></div>
+    <div class="hstat"><div class="n gr" id="stR">0</div><div class="l">Total Reached</div></div>
+    <div class="hstat"><div class="n gr">Free</div><div class="l">Basic Listing</div></div>
+  </div>
+</section>
+
+<!-- TG OWN ADS PROMO BANNER -->
+<div style="padding:0 5% 24px;" id="tgOwnBanner">
+  <div class="own-banner">
+    <div style="font-family:'Syne',sans-serif;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;color:rgba(255,255,255,.7);margin-bottom:8px;">🔥 Promoted by TG Marketing</div>
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;margin-bottom:6px;">We Advertise Your Business Everywhere</div>
+    <div style="font-size:14px;color:rgba(255,255,255,.8);margin-bottom:16px;max-width:500px;">Phones, cars, clothes, electronics — we blast your products across WhatsApp, Facebook, Instagram, TikTok & more. Reach 10,000+ buyers daily.</div>
+    <div style="display:flex;gap:10px;flex-wrap:wrap;">
+      <button class="btn btn-a" onclick="goPage('subscribe')">📦 Get a Marketing Package</button>
+      <button class="btn btn-o" onclick="goPage('how')">Learn More</button>
+    </div>
+  </div>
+</div>
+
+<!-- FEATURED SLIDER -->
+<div style="padding:0 5% 20px;" id="featSec"></div>
+
+<!-- FILTERS -->
+<div style="padding:0 5% 14px;display:flex;gap:14px;align-items:center;flex-wrap:wrap;">
+  <div class="cat-strip" style="flex:1;"><div class="cat-row" id="catRow">
+    <div class="cat-chip active" onclick="fCat('all',this)">🔥 All</div>
+    <div class="cat-chip" onclick="fCat('Phones',this)">📱 Phones</div>
+    <div class="cat-chip" onclick="fCat('Electronics',this)">💻 Electronics</div>
+    <div class="cat-chip" onclick="fCat('Cars',this)">🚗 Cars</div>
+    <div class="cat-chip" onclick="fCat('Clothes',this)">👗 Clothes</div>
+    <div class="cat-chip" onclick="fCat('Furniture',this)">🛋️ Furniture</div>
+    <div class="cat-chip" onclick="fCat('Property',this)">🏠 Property</div>
+    <div class="cat-chip" onclick="fCat('Gaming',this)">🎮 Gaming</div>
+    <div class="cat-chip" onclick="fCat('TG Own',this)">⭐ TG Products</div>
+    <div class="cat-chip" onclick="fCat('Other',this)">📦 Other</div>
+  </div></div>
+  <div style="display:flex;gap:7px;align-items:center;font-size:13px;color:var(--muted);">
+    ZMW <input class="pf-input" id="pMin" type="number" placeholder="Min" oninput="rListings()">
+    – <input class="pf-input" id="pMax" type="number" placeholder="Max" oninput="rListings()">
+  </div>
+</div>
+
+<div style="padding:0 5% 60px;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:18px;flex-wrap:wrap;gap:10px;">
+    <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;">All Listings</div>
+    <div style="display:flex;gap:9px;flex-wrap:wrap;">
+      <input style="background:var(--surface);border:1.5px solid var(--border);border-radius:9px;padding:8px 13px;font-size:13px;color:var(--text);outline:none;font-family:inherit;width:210px;" id="srch" placeholder="🔍 Search..." oninput="rListings()">
+      <select style="background:var(--surface);border:1.5px solid var(--border);border-radius:9px;padding:8px 12px;font-size:13px;color:var(--text);outline:none;font-family:inherit;" id="srt" onchange="rListings()">
+        <option value="newest">Newest First</option>
+        <option value="pa">Price: Low to High</option>
+        <option value="pd">Price: High to Low</option>
+        <option value="reach">Most Reached</option>
+      </select>
+    </div>
+  </div>
+  <div class="lgrid" id="lGrid"></div>
+</div>
+
+<div style="background:var(--dark);padding:52px 5%;">
+  <div style="text-align:center;margin-bottom:10px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.8px;color:var(--primary);">Simple Process</div>
+  <div style="font-family:'Syne',sans-serif;font-size:26px;font-weight:800;text-align:center;margin-bottom:28px;">How TG Marketing Works</div>
+  <div class="how-g">
+    <div class="how-c"><div class="how-i">👤</div><div class="how-n">Step 01</div><div class="how-t">Create Account</div><div class="how-d">Register free. Your account lets you manage all ads and track reach.</div></div>
+    <div class="how-c"><div class="how-i">📸</div><div class="how-n">Step 02</div><div class="how-t">Post With Photos</div><div class="how-d">Add photos, price, description. Done in 2 minutes.</div></div>
+    <div class="how-c"><div class="how-i">🚀</div><div class="how-n">Step 03</div><div class="how-t">Share Everywhere</div><div class="how-d">One click blasts your ad to WhatsApp, Facebook, Instagram, TikTok & more.</div></div>
+    <div class="how-c"><div class="how-i">📊</div><div class="how-n">Step 04</div><div class="how-t">Track Reach</div><div class="how-d">See how many people see your ad — daily, weekly, monthly reports.</div></div>
+  </div>
+</div>
+</div>
+
+<!-- POST AD PAGE -->
+<div id="page-post" class="page">
+<div style="padding:34px 5%;max-width:760px;margin:0 auto;">
+<div style="background:var(--card);border:1px solid var(--border);border-radius:20px;padding:30px;">
+  <div style="font-family:'Syne',sans-serif;font-size:23px;font-weight:800;margin-bottom:4px;">📣 Post Your Ad</div>
+  <div style="color:var(--muted);margin-bottom:22px;font-size:14px;">Reach thousands instantly. Free basic listing.</div>
+
+  <div class="slabel">📸 Product Photos (up to 5)</div>
+  <div class="img-up" onclick="document.getElementById('pi').click()">
+    <div style="font-size:30px;margin-bottom:7px;">📷</div>
+    <div style="font-weight:600;font-size:14px;">Click to add photos</div>
+    <div style="font-size:12px;color:var(--muted);margin-top:3px;">JPG or PNG, up to 5MB each</div>
+  </div>
+  <input type="file" id="pi" accept="image/*" multiple style="display:none" onchange="hPhotos(this)">
+  <div class="img-prev" id="iPrev"></div>
+
+  <div class="slabel">📝 Ad Details</div>
+  <div class="fg"><label>Ad Title *</label><input id="pt" type="text" placeholder="e.g. iPhone 15 Pro Max 256GB Brand New"></div>
+  <div class="f2">
+    <div class="fg"><label>Category *</label>
+      <select id="pc">
+        <option value="">-- Select --</option>
+        <option>Phones</option><option>Electronics</option><option>Cars</option>
+        <option>Clothes</option><option>Furniture</option><option>Property</option>
+        <option>Gaming</option><option>TG Own</option><option>Other</option>
+      </select>
+    </div>
+    <div class="fg"><label>Price (ZMW) *</label><input id="pp" type="number" min="0" placeholder="e.g. 12000"></div>
+    <div class="fg"><label>Condition</label>
+      <select id="pco"><option>Brand New</option><option>Like New</option><option>Good Condition</option><option>Fair Condition</option></select>
+    </div>
+    <div class="fg"><label>Location</label><input id="pl" type="text" placeholder="e.g. Lusaka, Zambia"></div>
+  </div>
+  <div class="fg"><label>Description *</label><textarea id="pd" rows="4" placeholder="Describe your product — features, specs, reason for selling..."></textarea></div>
+  <div class="fg"><label>Product Icon</label>
+    <select id="pe">
+      <option value="📱">📱 Phone</option><option value="💻">💻 Laptop</option><option value="🖥️">🖥️ Computer</option>
+      <option value="📺">📺 TV</option><option value="🚗">🚗 Car</option><option value="🏍️">🏍️ Motorbike</option>
+      <option value="👗">👗 Clothes</option><option value="👟">👟 Shoes</option><option value="🛋️">🛋️ Furniture</option>
+      <option value="🏠">🏠 Property</option><option value="🎮">🎮 Gaming</option><option value="📸">📸 Camera</option>
+      <option value="🔧">🔧 Tools</option><option value="⭐">⭐ TG Own</option><option value="📦">📦 Other</option>
+    </select>
+  </div>
+
+  <div class="slabel">🚀 Ad Plan</div>
+  <div class="plan-g">
+    <div class="plan-c sel" id="pl-free" onclick="sPlan('free')"><div class="plan-n">🆓 Free</div><div class="plan-p">K0</div><div class="plan-f">7 days<br>Basic visibility<br>Social sharing ✅</div></div>
+    <div class="plan-c" id="pl-boost" onclick="sPlan('boost')"><div class="plan-n">🚀 Boost</div><div class="plan-p">K50</div><div class="plan-f">30 days<br>Featured + Top ✅<br>Reach tracker ✅</div></div>
+    <div class="plan-c" id="pl-prem" onclick="sPlan('prem')"><div class="plan-n">⭐ Premium</div><div class="plan-p">K150</div><div class="plan-f">90 days<br>HOT badge ✅<br>Social blast ✅</div></div>
+  </div>
+  <input type="hidden" id="pplan" value="free">
+
+  <div class="slabel">📲 Share To</div>
+  <div class="soc-row" id="socChecks">
+    <div class="soc-o chk" data-p="WhatsApp" onclick="tSoc(this)">💬 WhatsApp</div>
+    <div class="soc-o" data-p="Facebook" onclick="tSoc(this)">📘 Facebook</div>
+    <div class="soc-o" data-p="Twitter/X" onclick="tSoc(this)">🐦 Twitter/X</div>
+    <div class="soc-o" data-p="Instagram" onclick="tSoc(this)">📸 Instagram</div>
+    <div class="soc-o" data-p="TikTok" onclick="tSoc(this)">🎵 TikTok</div>
+    <div class="soc-o" data-p="Telegram" onclick="tSoc(this)">✈️ Telegram</div>
+    <div class="soc-o" data-p="LinkedIn" onclick="tSoc(this)">💼 LinkedIn</div>
+  </div>
+
+  <div class="btn-row">
+    <button class="btn btn-p" onclick="subAd()">🚀 Publish Ad Now</button>
+    <button class="btn btn-o" onclick="clrPost()">✖ Clear</button>
+  </div>
+</div></div></div>
+
+<!-- MY ADS PAGE -->
+<div id="page-myads" class="page">
+<div style="padding:32px 5%;max-width:1100px;margin:0 auto;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;">
+    <div>
+      <div style="font-family:'Syne',sans-serif;font-size:23px;font-weight:800;">📋 My Ads</div>
+      <div style="color:var(--muted);font-size:13px;margin-top:2px;" id="myAdsSub"></div>
+    </div>
+    <button class="btn btn-p" onclick="goPage('post')">+ Post New Ad</button>
+  </div>
+  <div id="myAdsList"></div>
+</div></div>
+
+<!-- REPORTS PAGE -->
+<div id="page-reports" class="page">
+<div style="padding:32px 5%;max-width:1200px;margin:0 auto;">
+  <div style="font-family:'Syne',sans-serif;font-size:23px;font-weight:800;margin-bottom:6px;">📊 Reports & Analytics</div>
+  <div style="color:var(--muted);font-size:13px;margin-bottom:22px;">Live reach data, subscriber stats & performance reports.</div>
+  <div class="rep-grid" id="repStats"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px;">
+    <div class="card">
+      <div class="card-title">📈 Daily Reach (Last 7 Days)</div>
+      <div class="chart-bar-wrap" id="chartDaily"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📅 Monthly Reach (Last 6 Months)</div>
+      <div class="chart-bar-wrap" id="chartMonthly"></div>
+    </div>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px;">
+    <div class="card">
+      <div class="card-title">📋 Subscribers</div>
+      <div id="subsList"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📩 Send Report to Subscribers</div>
+      <div class="fg"><label>Report Type</label>
+        <select id="repType">
+          <option value="daily">Daily Report</option>
+          <option value="weekly">Weekly Report</option>
+          <option value="monthly">Monthly Report</option>
+          <option value="yearly">Yearly Report</option>
+        </select>
+      </div>
+      <div class="fg"><label>Custom Message (optional)</label><textarea id="repMsg" rows="3" placeholder="Add a personal message..."></textarea></div>
+      <button class="btn btn-p" onclick="sendRepEmail()">📧 Send Report to All Subscribers</button>
+      <div id="repSendResult" style="margin-top:12px;font-size:13px;"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="card-title">📩 Promotional Emails</div>
+    <div id="promoTemplates"></div>
+    <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+      <div class="fg"><label>Target Audience</label>
+        <select id="promoTarget"><option value="all">All Subscribers</option><option value="sellers">Sellers Only</option><option value="buyers">Buyers Only</option></select>
+      </div>
+      <div class="fg"><label>Select Template</label>
+        <select id="promoTplSel">
+          <option value="boost">🚀 Boost Your Ad</option>
+          <option value="newcat">🆕 New Category Launch</option>
+          <option value="promo">💥 Special Promotion</option>
+          <option value="renew">🔄 Subscription Renewal Reminder</option>
+          <option value="welcome">👋 Welcome New Members</option>
+        </select>
+      </div>
+      <button class="btn btn-t" onclick="sendPromoEmail()">📤 Send Promotional Email</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- SUBSCRIBE PAGE -->
+<div id="page-subscribe" class="page">
+<div style="padding:40px 5%;max-width:920px;margin:0 auto;">
+  <div style="text-align:center;margin-bottom:36px;">
+    <div style="font-family:'Syne',sans-serif;font-size:28px;font-weight:800;margin-bottom:8px;">📦 Marketing Packages</div>
+    <div style="color:var(--muted);max-width:500px;margin:0 auto;font-size:14px;">Choose a subscription plan. We'll advertise your products across all major social platforms and send you monthly performance reports.</div>
+  </div>
+  <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-bottom:36px;">
+    <div class="sub-card" onclick="buyPkg('starter',this)">
+      <div style="font-size:28px;">🌱</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-top:8px;">Starter</div>
+      <div class="sub-price">K200<span style="font-size:13px;color:var(--muted);font-weight:400;">/mo</span></div>
+      <div class="sub-feat">✅ 5 ads per month<br>✅ WhatsApp & Facebook<br>✅ Weekly report<br>✅ Basic reach tracking<br>❌ No social blast</div>
+      <button class="btn btn-o btn-bl" style="margin-top:14px;" onclick="buyPkg('starter',null)">Get Started</button>
+    </div>
+    <div class="sub-card" onclick="buyPkg('growth',this)" style="border-color:var(--primary);background:rgba(255,77,0,.05);">
+      <div style="font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:var(--primary);margin-bottom:6px;">🔥 Most Popular</div>
+      <div style="font-size:28px;">🚀</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-top:8px;">Growth</div>
+      <div class="sub-price">K500<span style="font-size:13px;color:var(--muted);font-weight:400;">/mo</span></div>
+      <div class="sub-feat">✅ 15 ads per month<br>✅ All 7 platforms<br>✅ Daily + weekly reports<br>✅ Reach analytics<br>✅ Priority listing</div>
+      <button class="btn btn-p btn-bl" style="margin-top:14px;" onclick="buyPkg('growth',null)">Get Started</button>
+    </div>
+    <div class="sub-card" onclick="buyPkg('pro',this)">
+      <div style="font-size:28px;">⭐</div>
+      <div style="font-family:'Syne',sans-serif;font-size:16px;font-weight:800;margin-top:8px;">Pro</div>
+      <div class="sub-price">K1,200<span style="font-size:13px;color:var(--muted);font-weight:400;">/mo</span></div>
+      <div class="sub-feat">✅ Unlimited ads<br>✅ All platforms + TikTok blast<br>✅ Daily/weekly/monthly/yearly reports<br>✅ Dedicated account manager<br>✅ Promotional emails</div>
+      <button class="btn btn-a btn-bl" style="margin-top:14px;" onclick="buyPkg('pro',null)">Get Started</button>
+    </div>
+  </div>
+
+  <!-- RENEWAL SECTION -->
+  <div class="card" style="margin-bottom:22px;" id="renewSec"></div>
+
+  <!-- PAYMENT SECTION -->
+  <div class="card" id="paySection" style="display:none;">
+    <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;margin-bottom:18px;">💳 Mobile Money Payment</div>
+    <div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:12px 16px;margin-bottom:18px;font-size:13px;">
+      <strong>Selected:</strong> <span id="payPkgName">—</span> &nbsp;·&nbsp; <strong>Amount:</strong> ZMW <span id="payAmt">—</span>/month
+    </div>
+    <div class="momo-box">
+      <div style="font-size:13px;font-weight:700;margin-bottom:10px;">Select Mobile Money Provider</div>
+      <div class="momo-providers">
+        <div class="momo-opt sel" data-mm="Airtel Money" onclick="selMomo(this)"><span style="font-size:20px;">🔴</span> Airtel Money</div>
+        <div class="momo-opt" data-mm="MTN MoMo" onclick="selMomo(this)"><span style="font-size:20px;">🟡</span> MTN MoMo</div>
+        <div class="momo-opt" data-mm="Zamtel Kwacha" onclick="selMomo(this)"><span style="font-size:20px;">🟢</span> Zamtel Kwacha</div>
+      </div>
+      <div class="fg"><label>Mobile Money Number *</label><input id="mmNum" type="tel" placeholder="e.g. 0977 123 456"></div>
+      <div class="fg"><label>Account Name</label><input id="mmName" type="text" placeholder="Name on mobile money account"></div>
+      <div style="background:rgba(250,204,21,.1);border:1px solid rgba(250,204,21,.3);border-radius:8px;padding:12px;font-size:13px;margin-bottom:16px;">
+        💡 You will receive a payment prompt on your phone. Enter your PIN to confirm.
+      </div>
+      <button class="btn btn-g" onclick="proceedPayment()">✅ Pay Now & Activate Subscription</button>
+    </div>
+  </div>
+</div></div>
+
+<!-- HOW IT WORKS PAGE -->
+<div id="page-how" class="page">
+<div style="padding:52px 5%;max-width:900px;margin:0 auto;">
+  <div style="text-align:center;margin-bottom:40px;">
+    <div style="font-family:'Syne',sans-serif;font-size:32px;font-weight:800;margin-bottom:10px;">Why TG Marketing?</div>
+    <p style="color:var(--muted);font-size:16px;max-width:500px;margin:0 auto;">Zambia's fastest growing digital marketplace. Reach buyers everywhere.</p>
+  </div>
+  <div class="how-g" style="margin-bottom:40px;">
+    <div class="how-c"><div class="how-i">⚡</div><div class="how-t">Instant Publishing</div><div class="how-d">Ad goes live immediately. No waiting, no approvals.</div></div>
+    <div class="how-c"><div class="how-i">📊</div><div class="how-t">Reach Tracking</div><div class="how-d">See exactly how many people viewed your ad — daily, weekly, monthly, yearly.</div></div>
+    <div class="how-c"><div class="how-i">📲</div><div class="how-t">7-Platform Sharing</div><div class="how-d">WhatsApp, Facebook, Twitter, Instagram, TikTok, Telegram, LinkedIn — all at once.</div></div>
+    <div class="how-c"><div class="how-i">💬</div><div class="how-t">Direct Enquiries</div><div class="how-d">Buyers contact you via the site or WhatsApp directly.</div></div>
+    <div class="how-c"><div class="how-i">📧</div><div class="how-t">Subscriber Reports</div><div class="how-d">Get daily, weekly, monthly and yearly performance reports by email.</div></div>
+    <div class="how-c"><div class="how-i">💸</div><div class="how-t">Mobile Money</div><div class="how-d">Pay easily with Airtel Money, MTN MoMo or Zamtel Kwacha.</div></div>
+  </div>
+  <div style="text-align:center;"><button class="btn btn-p" style="font-size:15px;padding:13px 30px;" onclick="needAuth('post')">📣 Post Your Ad Free</button></div>
+</div></div>
+
+<!-- ADMIN PAGE -->
+<div id="page-admin" class="page">
+<div style="padding:30px 5%;max-width:1200px;margin:0 auto;">
+  <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:22px;flex-wrap:wrap;gap:12px;">
+    <div style="font-family:'Syne',sans-serif;font-size:22px;font-weight:800;">⚙️ Admin Dashboard</div>
+    <span style="background:rgba(255,77,0,.2);color:var(--primary);padding:5px 13px;border-radius:20px;font-size:12px;font-weight:700;">ADMIN</span>
+  </div>
+  <div class="rep-grid" id="adminStats"></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:18px;">
+    <div class="card">
+      <div class="card-title">👥 Registered Sellers</div>
+      <div id="adminUsers"></div>
+    </div>
+    <div class="card">
+      <div class="card-title">📦 Active Subscriptions</div>
+      <div id="adminSubs"></div>
+    </div>
+  </div>
+  <div class="card">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px;flex-wrap:wrap;gap:10px;">
+      <div class="card-title" style="margin:0;">All Listings</div>
+      <input style="background:var(--surface);border:1.5px solid var(--border);border-radius:8px;padding:7px 12px;font-size:13px;color:var(--text);outline:none;font-family:inherit;" id="adminSrch" placeholder="Search..." oninput="rAdmin()">
+    </div>
+    <div style="overflow-x:auto;"><table class="atable"><thead><tr><th>Title</th><th>Seller</th><th>Cat</th><th>Price</th><th>Plan</th><th>Reach</th><th>Expires</th><th>Action</th></tr></thead><tbody id="adminTbl"></tbody></table></div>
+  </div>
+</div></div>
+
+<!-- AD DETAIL MODAL -->
+<div class="mbg" id="adMod"><div class="modal"><button class="mclosebtn" onclick="cMod('adMod')">✕</button><div id="adModContent"></div></div></div>
+
+<!-- AUTH MODAL -->
+<div class="mbg" id="authMod">
+<div class="modal" style="max-width:410px;">
+<div class="mbody" style="padding:26px;">
+  <div style="font-family:'Syne',sans-serif;font-size:21px;font-weight:800;margin-bottom:16px;text-align:center;">TG Marketing</div>
+  <div class="atabs"><button class="atab active" id="tab-l" onclick="swTab('l')">Login</button><button class="atab" id="tab-r" onclick="swTab('r')">Register</button></div>
+  <div id="authArea"></div>
+</div></div></div>
+
+<!-- SUCCESS MODAL -->
+<div class="mbg" id="sucMod">
+<div class="modal" style="max-width:440px;">
+<div class="mbody" style="padding:30px;text-align:center;">
+  <div style="font-size:50px;margin-bottom:12px;">🎉</div>
+  <div style="font-family:'Syne',sans-serif;font-size:21px;font-weight:800;margin-bottom:8px;">Ad Published!</div>
+  <div style="color:var(--muted);margin-bottom:20px;font-size:14px;" id="sucSub"></div>
+  <div id="sucShare" style="display:flex;flex-direction:column;gap:8px;"></div>
+  <button class="btn btn-o btn-bl" style="margin-top:13px;" onclick="cMod('sucMod');goPage('home')">Browse Listings</button>
+</div></div></div>
+
+<!-- PAYMENT SUCCESS MODAL -->
+<div class="mbg" id="paySuccMod">
+<div class="modal" style="max-width:400px;">
+<div class="mbody" style="padding:30px;text-align:center;">
+  <div style="font-size:50px;margin-bottom:12px;">✅</div>
+  <div style="font-family:'Syne',sans-serif;font-size:20px;font-weight:800;margin-bottom:8px;">Payment Successful!</div>
+  <div style="color:var(--muted);font-size:14px;margin-bottom:8px;" id="paySuccMsg"></div>
+  <div style="background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:14px;margin-bottom:20px;font-size:13px;text-align:left;" id="paySuccDetail"></div>
+  <button class="btn btn-g btn-bl" onclick="cMod('paySuccMod');goPage('myads')">Go to My Ads</button>
+</div></div></div>
+
+<!-- ENQUIRY MODAL -->
+<div class="mbg" id="enqMod">
+<div class="modal" style="max-width:360px;">
+<div class="mbody" style="padding:28px;text-align:center;">
+  <div style="font-size:44px;margin-bottom:10px;">📩</div>
+  <div style="font-family:'Syne',sans-serif;font-size:19px;font-weight:800;margin-bottom:7px;">Enquiry Sent!</div>
+  <div style="color:var(--muted);font-size:13px;margin-bottom:18px;">The seller will contact you soon.</div>
+  <button class="btn btn-p btn-bl" onclick="cMod('enqMod')">Close</button>
+</div></div></div>
+
+<!-- FOOTER -->
+<footer>
+<div class="fgrid">
+  <div class="fb">
+    <div class="logo"><div class="logo-mark">TG</div><div class="logo-name">TG <span>Marketing</span></div></div>
+    <p>Zambia's premier digital marketplace. Advertise phones, cars, clothes, electronics and more across all social platforms.</p>
+    <div style="display:flex;gap:8px;margin-top:13px;">
+      <div class="soci" onclick="window.open('https://facebook.com','_blank')">📘</div>
+      <div class="soci" onclick="window.open('https://twitter.com','_blank')">🐦</div>
+      <div class="soci" onclick="window.open('https://instagram.com','_blank')">📸</div>
+      <div class="soci" onclick="window.open('https://tiktok.com','_blank')">🎵</div>
+      <div class="soci" onclick="window.open('https://wa.me/260973292533','_blank')">💬</div>
+    </div>
+  </div>
+  <div class="fc"><h4>Categories</h4>
+    <a onclick="fCat('Phones',null);goPage('home')">Phones</a>
+    <a onclick="fCat('Electronics',null);goPage('home')">Electronics</a>
+    <a onclick="fCat('Cars',null);goPage('home')">Cars</a>
+    <a onclick="fCat('Clothes',null);goPage('home')">Clothes</a>
+    <a onclick="fCat('TG Own',null);goPage('home')">TG Own Products</a>
+  </div>
+  <div class="fc"><h4>Sellers</h4>
+    <a onclick="needAuth('post')">Post an Ad</a>
+    <a onclick="goPage('subscribe')">Marketing Packages</a>
+    <a onclick="needAuth('myads')">My Ads</a>
+    <a onclick="goPage('reports')">Analytics</a>
+  </div>
+  <div class="fc"><h4>Contact</h4>
+    <a>📍 Lusaka, Zambia</a>
+    <a href="tel:0973292533">📞 0973 292 533</a>
+    <a href="mailto:info@tgmarketing.zm">✉️ info@tgmarketing.zm</a>
+    <a onclick="window.open('https://wa.me/260973292533','_blank')">💬 WhatsApp Us</a>
+  </div>
+</div>
+<div class="fbot">
+  <span>© 2026 TG Marketing. All rights reserved. 🇿🇲</span>
+  <span>Built for Zambian sellers & buyers</span>
+</div>
+</footer>
+
+<script>
+// ═══════════════════════════════════════════════
+//  TG MARKETING — FULL JS
+// ═══════════════════════════════════════════════
+const ADMIN_EMAIL='admin@tgmarketing.zm', ADMIN_PASS='TGadmin2026';
+const PLAN_DAYS={free:7,boost:30,prem:90};
+const PKG_PRICES={starter:200,growth:500,pro:1200};
+const PKG_NAMES={starter:'Starter (K200/mo)',growth:'Growth (K500/mo)',pro:'Pro (K1,200/mo)'};
+const CAT_COLORS={Phones:'#7C3AED',Electronics:'#0EA5E9',Cars:'#FF4D00',Clothes:'#EC4899',Furniture:'#F59E0B',Property:'#10B981',Gaming:'#8B5CF6','TG Own':'#FACC15',Other:'#6B7280'};
+
+let ads=JSON.parse(localStorage.getItem('tgm_ads')||'[]');
+let users=JSON.parse(localStorage.getItem('tgm_users')||'[]');
+let enquiries=JSON.parse(localStorage.getItem('tgm_enq')||'[]');
+let subs=JSON.parse(localStorage.getItem('tgm_subs')||'[]');
+let reaches=JSON.parse(localStorage.getItem('tgm_reaches')||'{}');
+let subscribers=JSON.parse(localStorage.getItem('tgm_subscribers')||'[]');
+let curUser=JSON.parse(localStorage.getItem('tgm_sess')||'null');
+let photos=[],curCat='all',selPlan='free',selMomoProvider='Airtel Money',selPkg=null,afterAuth=null;
+
+function sv(){localStorage.setItem('tgm_ads',JSON.stringify(ads));localStorage.setItem('tgm_users',JSON.stringify(users));localStorage.setItem('tgm_enq',JSON.stringify(enquiries));localStorage.setItem('tgm_subs',JSON.stringify(subs));localStorage.setItem('tgm_reaches',JSON.stringify(reaches));localStorage.setItem('tgm_subscribers',JSON.stringify(subscribers));}
+function svSess(){localStorage.setItem('tgm_sess',JSON.stringify(curUser));}
+function uid(){return Date.now().toString(36)+Math.random().toString(36).slice(2,5).toUpperCase();}
+function td(){return new Date().toISOString().slice(0,10);}
+function fmt(n){return Number(n).toLocaleString();}
+function fmtD(d){if(!d)return'—';return new Date(d).toLocaleDateString('en-GB',{day:'2-digit',month:'short',year:'numeric'});}
+function addD(ds,n){const d=new Date(ds);d.setDate(d.getDate()+n);return d.toISOString().slice(0,10);}
+function expired(a){return a.expiresAt&&a.expiresAt<td();}
+function dLeft(a){if(!a.expiresAt)return 0;return Math.max(0,Math.ceil((new Date(a.expiresAt)-new Date())/(864e5)));}
+function toast(m,d=3000){const t=document.getElementById('toast');t.innerHTML=m;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),d);}
+function cMod(id){document.getElementById(id).classList.remove('open');}
+function openMod(id){document.getElementById(id).classList.add('open');}
+['adMod','authMod','sucMod','paySuccMod','enqMod'].forEach(id=>{
+  document.getElementById(id)?.addEventListener('click',e=>{if(e.target.id===id)cMod(id);});
+});
+
+// ── REACH TRACKING ──
+function getReach(adId){return reaches[adId]||{total:0,daily:{},weekly:{},monthly:{},yearly:{}};}
+function addReach(adId,n=1){
+  if(!reaches[adId])reaches[adId]={total:0,daily:{},weekly:{},monthly:{},yearly:{}};
+  const r=reaches[adId];
+  const today=td();
+  const month=today.slice(0,7);
+  const year=today.slice(0,4);
+  const week='W'+Math.ceil(new Date(today).getDate()/7)+'-'+month;
+  r.total=(r.total||0)+n;
+  r.daily[today]=(r.daily[today]||0)+n;
+  r.weekly[week]=(r.weekly[week]||0)+n;
+  r.monthly[month]=(r.monthly[month]||0)+n;
+  r.yearly[year]=(r.yearly[year]||0)+n;
+  sv();
+}
+function totalReach(adId){return getReach(adId).total||0;}
+function platformReach(platforms){return(platforms||[]).length*Math.floor(Math.random()*500+200);}
+
+// ── SEED DATA ──
+function seed(){
+  if(ads.length>0)return;
+  const s=[
+    {id:uid(),title:'Samsung Galaxy S24 Ultra 512GB',cat:'Phones',price:18500,cond:'Brand New',desc:'Sealed box. Titanium Black. Fast charging 45W. All accessories.',seller:'TechZone Lusaka',phone:'0977123456',emoji:'📱',plan:'prem',location:'Lusaka',date:td(),expiresAt:addD(td(),90),platforms:['WhatsApp','Facebook','Instagram'],photos:[],sellerId:'seed',isTGOwn:false},
+    {id:uid(),title:'Toyota Hilux 2022 Double Cab 4x4',cat:'Cars',price:285000,cond:'Like New',desc:'45,000km. Full service history. Diesel. No accidents.',seller:'AutoDeal Zambia',phone:'0966234567',emoji:'🚗',plan:'prem',location:'Ndola',date:td(),expiresAt:addD(td(),90),platforms:['Facebook'],photos:[],sellerId:'seed',isTGOwn:false},
+    {id:uid(),title:'MacBook Pro M3 14" — 16GB/512GB',cat:'Electronics',price:22000,cond:'Brand New',desc:'Apple M3. Space Gray. Original receipt included.',seller:'iStore Zambia',phone:'0955345678',emoji:'💻',plan:'boost',location:'Lusaka',date:td(),expiresAt:addD(td(),30),platforms:['WhatsApp','Instagram'],photos:[],sellerId:'seed',isTGOwn:false},
+    {id:uid(),title:'65" Samsung QLED 4K Smart TV',cat:'Electronics',price:9500,cond:'Brand New',desc:'2024 model. HDR Quantum Dot. Netflix & YouTube built-in.',seller:'ElectroMart',phone:'0966567890',emoji:'📺',plan:'boost',location:'Lusaka',date:td(),expiresAt:addD(td(),30),platforms:['WhatsApp','Facebook'],photos:[],sellerId:'seed',isTGOwn:false},
+    {id:uid(),title:'TG Marketing — Digital Ad Package',cat:'TG Own',price:500,cond:'Service',desc:'Let TG Marketing blast your products across all 7 social platforms. Reach 10,000+ buyers monthly. Includes weekly reports.',seller:'TG Marketing',phone:'0973292533',emoji:'🚀',plan:'prem',location:'Lusaka',date:td(),expiresAt:addD(td(),90),platforms:['WhatsApp','Facebook','Instagram','TikTok','Twitter/X','Telegram','LinkedIn'],photos:[],sellerId:'tgown',isTGOwn:true},
+    {id:uid(),title:'3-Bedroom House — Kabulonga Lusaka',cat:'Property',price:550000,cond:'Good Condition',desc:'Fully tiled. Garden, security, borehole. Close to schools.',seller:'Zambia Realty',phone:'0955678901',emoji:'🏠',plan:'prem',location:'Lusaka',date:td(),expiresAt:addD(td(),90),platforms:['Facebook'],photos:[],sellerId:'seed',isTGOwn:false},
+  ];
+  // Add seed reach data
+  ads=s; ads.forEach(a=>{addReach(a.id,Math.floor(Math.random()*2000+500));});
+  sv();
+}
+
+// ── NAVIGATION ──
+function goPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.nl').forEach(n=>n.classList.remove('active'));
+  const pg=document.getElementById('page-'+id);
+  if(pg)pg.classList.add('active');
+  const map={home:0,post:1,myads:2,reports:3,how:4};
+  if(map[id]!==undefined)document.querySelectorAll('.nl')[map[id]]?.classList.add('active');
+  window.scrollTo(0,0);
+  if(id==='home'){rFeatured();rListings();}
+  if(id==='myads')rMyAds();
+  if(id==='reports')rReports();
+  if(id==='admin')rAdmin();
+  if(id==='subscribe')rSubscribe();
+}
+function needAuth(pg){if(curUser){goPage(pg);}else{afterAuth=pg;openMod('authMod');swTab('l');}}
+
+// ── AUTH ──
+function swTab(t){
+  document.getElementById('tab-l').classList.toggle('active',t==='l');
+  document.getElementById('tab-r').classList.toggle('active',t==='r');
+  const a=document.getElementById('authArea');
+  if(t==='l'){
+    a.innerHTML=`
+      <div class="fg"><label>Email</label><input id="ae" type="email" placeholder="your@email.com"></div>
+      <div class="fg"><label>Password</label><input id="ap" type="password" placeholder="Password" onkeydown="if(event.key==='Enter')doLogin()"></div>
+      <div id="aerr" style="color:var(--danger);font-size:12px;margin-bottom:11px;display:none;"></div>
+      <button class="btn btn-p btn-bl" onclick="doLogin()">Login</button>
+      <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--muted);">No account? <span style="color:var(--primary);cursor:pointer;" onclick="swTab('r')">Register free</span></div>
+    `;
+  } else {
+    a.innerHTML=`
+      <div class="f2">
+        <div class="fg"><label>Full Name *</label><input id="rn" type="text" placeholder="Your name"></div>
+        <div class="fg"><label>Phone *</label><input id="rph" type="tel" placeholder="+260..."></div>
+      </div>
+      <div class="fg"><label>Email *</label><input id="re" type="email" placeholder="your@email.com"></div>
+      <div class="fg"><label>Password *</label><input id="rp" type="password" placeholder="Min 6 characters"></div>
+      <div class="fg" style="flex-direction:row;align-items:center;gap:8px;margin-bottom:11px;">
+        <input type="checkbox" id="rSub" style="width:16px;height:16px;">
+        <label style="font-size:13px;color:var(--muted);text-transform:none;letter-spacing:0;">Subscribe to receive reports & promotions by email</label>
+      </div>
+      <div id="rerr" style="color:var(--danger);font-size:12px;margin-bottom:11px;display:none;"></div>
+      <button class="btn btn-p btn-bl" onclick="doReg()">Create Account</button>
+      <div style="text-align:center;margin-top:12px;font-size:13px;color:var(--muted);">Have account? <span style="color:var(--primary);cursor:pointer;" onclick="swTab('l')">Login</span></div>
+    `;
+  }
+}
+
+function doLogin(){
+  const e=document.getElementById('ae').value.trim().toLowerCase();
+  const p=document.getElementById('ap').value;
+  const err=document.getElementById('aerr');
+  if(e===ADMIN_EMAIL&&p===ADMIN_PASS){
+    curUser={id:'admin',name:'Admin',email:ADMIN_EMAIL,role:'admin'};svSess();cMod('authMod');updHdr();goPage('admin');return;
+  }
+  const u=users.find(x=>x.email===e&&x.pass===p);
+  if(!u){err.textContent='Incorrect email or password.';err.style.display='block';return;}
+  curUser={id:u.id,name:u.name,email:u.email,phone:u.phone,role:'seller'};svSess();cMod('authMod');updHdr();
+  toast('👋 Welcome back, '+u.name+'!');
+  if(afterAuth){goPage(afterAuth);afterAuth=null;}else goPage('home');
+}
+
+function doReg(){
+  const n=document.getElementById('rn').value.trim();
+  const ph=document.getElementById('rph').value.trim();
+  const e=document.getElementById('re').value.trim().toLowerCase();
+  const p=document.getElementById('rp').value;
+  const sub=document.getElementById('rSub').checked;
+  const err=document.getElementById('rerr');
+  if(!n||!ph||!e||!p){err.textContent='All fields required.';err.style.display='block';return;}
+  if(p.length<6){err.textContent='Password min 6 characters.';err.style.display='block';return;}
+  if(users.find(x=>x.email===e)){err.textContent='Email already registered.';err.style.display='block';return;}
+  const u={id:uid(),name:n,phone:ph,email:e,pass:p,role:'seller',createdAt:td()};
+  users.push(u);
+  if(sub&&!subscribers.find(s=>s.email===e))subscribers.push({id:uid(),name:n,email:e,phone:ph,type:'seller',joinedAt:td()});
+  sv();
+  curUser={id:u.id,name:u.name,email:u.email,phone:u.phone,role:'seller'};svSess();cMod('authMod');updHdr();
+  toast('🎉 Welcome, '+n+'! Account created.');
+  if(afterAuth){goPage(afterAuth);afterAuth=null;}else goPage('home');
+}
+
+function doLogout(){
+  curUser=null;localStorage.removeItem('tgm_sess');updHdr();goPage('home');toast('👋 Logged out.');
+}
+
+function updHdr(){
+  const a=document.getElementById('hdrAuth');
+  if(curUser){
+    a.innerHTML=`
+      <span style="font-size:13px;color:var(--muted);">👤 ${curUser.name}</span>
+      ${curUser.role==='admin'?'<button class="btn btn-a btn-sm" onclick="goPage(\'admin\')">⚙️ Admin</button>':''}
+      <button class="btn btn-o btn-sm" onclick="doLogout()">Logout</button>
+    `;
+  } else {
+    a.innerHTML=`
+      <button class="btn btn-o btn-sm" onclick="openMod('authMod');swTab('l')">Login</button>
+      <button class="btn btn-p btn-sm" onclick="openMod('authMod');swTab('r')">Register</button>
+    `;
+  }
+}
+
+// ── PHOTOS ──
+function hPhotos(inp){
+  const files=[...inp.files].slice(0,5-photos.length);
+  files.forEach(f=>{
+    if(photos.length>=5)return;
+    const r=new FileReader();
+    r.onload=e=>{photos.push(e.target.result);rPrev();};
+    r.readAsDataURL(f);
+  });
+  inp.value='';
+}
+function rPrev(){
+  document.getElementById('iPrev').innerHTML=photos.map((s,i)=>`
+    <div class="ithumb"><img src="${s}"><button class="irem" onclick="rmPhoto(${i})">✕</button></div>
+  `).join('');
+}
+function rmPhoto(i){photos.splice(i,1);rPrev();}
+
+// ── FEATURED ──
+function rFeatured(){
+  const f=ads.filter(a=>a.plan==='prem'&&!expired(a));
+  if(!f.length){document.getElementById('featSec').innerHTML='';return;}
+  document.getElementById('featSec').innerHTML=`
+    <div style="padding:0 0 10px;display:flex;align-items:center;gap:10px;">
+      <div style="font-family:'Syne',sans-serif;font-size:18px;font-weight:800;">🔥 Featured Listings</div>
+      <span style="font-size:12px;color:var(--muted);">${f.length} premium ads</span>
+    </div>
+    <div class="feat-track">
+      ${f.map(a=>`
+        <div class="feat-card" onclick="vAd('${a.id}');addReach('${a.id}',3)">
+          <div class="feat-img">${a.photos&&a.photos[0]?`<img src="${a.photos[0]}">`:`${a.emoji}`}</div>
+          <div class="feat-body">
+            <div class="feat-badge">${a.isTGOwn?'⭐ TG OWN':'⭐ PREMIUM'}</div>
+            <div style="font-weight:700;font-size:14px;margin-bottom:4px;">${a.title}</div>
+            <div class="feat-price">ZMW ${fmt(a.price)}</div>
+            <div style="font-size:11px;color:var(--muted);margin-top:3px;">📍 ${a.location} · 👁 ${fmt(totalReach(a.id))} reached</div>
+          </div>
+        </div>
+      `).join('')}
+    </div>
+  `;
+}
+
+// ── LISTINGS ──
+function fCat(c,el){
+  curCat=c;
+  document.querySelectorAll('.cat-chip').forEach(x=>x.classList.remove('active'));
+  if(el)el.classList.add('active');
+  rListings();
+}
+
+function rListings(){
+  const q=(document.getElementById('srch')?.value||'').toLowerCase();
+  const srt=document.getElementById('srt')?.value||'newest';
+  const mn=parseFloat(document.getElementById('pMin')?.value)||0;
+  const mx=parseFloat(document.getElementById('pMax')?.value)||Infinity;
+  let list=ads.filter(a=>{
+    if(expired(a))return false;
+    if(curCat!=='all'&&a.cat!==curCat)return false;
+    if(q&&!a.title.toLowerCase().includes(q)&&!a.cat.toLowerCase().includes(q)&&!a.seller.toLowerCase().includes(q))return false;
+    if(a.price<mn||a.price>mx)return false;
+    return true;
+  });
+  const pOrd={prem:0,boost:1,free:2};
+  if(srt==='newest')list.sort((a,b)=>(pOrd[a.plan]||2)-(pOrd[b.plan]||2)||b.date.localeCompare(a.date));
+  else if(srt==='pa')list.sort((a,b)=>a.price-b.price);
+  else if(srt==='pd')list.sort((a,b)=>b.price-a.price);
+  else if(srt==='reach')list.sort((a,b)=>totalReach(b.id)-totalReach(a.id));
+
+  const alive=ads.filter(a=>!expired(a));
+  animN('stL',alive.length);
+  animN('stS',new Set(alive.map(a=>a.seller)).size);
+  animN('stR',alive.reduce((s,a)=>s+totalReach(a.id),0));
+
+  const g=document.getElementById('lGrid');
+  if(!list.length){g.innerHTML=`<div class="empty-st"><div style="font-size:44px;margin-bottom:10px;">🔍</div><div style="font-weight:700;">No listings found</div></div>`;return;}
+  g.innerHTML=list.map(a=>{
+    const r=totalReach(a.id);
+    const imgA=a.photos&&a.photos[0]?`<img src="${a.photos[0]}">`:`<span>${a.emoji}</span>`;
+    const bdg=a.isTGOwn?'<span class="bo">⭐ TG OWN</span>':a.plan==='prem'?'<span class="bh">🔥 HOT</span>':a.plan==='boost'?'<span class="bb">🚀 BOOST</span>':'<span class="bn">NEW</span>';
+    return `<div class="acard" onclick="vAd('${a.id}');addReach('${a.id}',1)">
+      <div class="acard-img">${imgA}<div class="img-badge">${bdg}</div><div class="reached-badge">👁 ${r>=1000?(r/1000).toFixed(1)+'k':r}</div></div>
+      <div class="acard-body">
+        <div class="acat" style="color:${CAT_COLORS[a.cat]||'#94A3B8'}">${a.cat}</div>
+        <div class="atitle">${a.title}</div>
+        <div class="aprice">ZMW ${fmt(a.price)}</div>
+        <div class="ameta"><span>📍 ${a.location||'ZM'}</span><span>⏱ ${dLeft(a)}d left</span></div>
+        <div class="ashare" onclick="event.stopPropagation()">${qShare(a)}</div>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function qShare(a){
+  const t=encodeURIComponent(`🔥 ${a.title}\n💰 ZMW ${fmt(a.price)}\n📍 ${a.location||'Zambia'}\n📞 ${a.phone}\n\nPosted on TG Marketing 🇿🇲`);
+  return [
+    {c:'#25D366',i:'💬',u:`https://wa.me/?text=${t}`},
+    {c:'#1877F2',i:'📘',u:`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}`},
+    {c:'#1DA1F2',i:'🐦',u:`https://twitter.com/intent/tweet?text=${t}`},
+    {c:'#0088CC',i:'✈️',u:`https://t.me/share/url?text=${t}`},
+  ].map(b=>`<button class="sbtn" style="background:${b.c}" onclick="window.open('${b.u}','_blank');addReach('${a.id}',5)">${b.i}</button>`).join('');
+}
+
+// ── AD DETAIL ──
+function vAd(id){
+  const a=ads.find(x=>x.id===id);if(!a)return;
+  addReach(id,10);
+  const r=getReach(id);
+  const hasP=a.photos&&a.photos.length>0;
+  const imgH=hasP?`<img src="${a.photos[0]}" style="width:100%;height:250px;object-fit:cover;border-radius:16px 16px 0 0;">`:`<div class="mimg">${a.emoji}</div>`;
+  const thumbs=hasP&&a.photos.length>1?`<div style="display:flex;gap:7px;margin-bottom:14px;flex-wrap:wrap;">${a.photos.map((p,i)=>`<img src="${p}" style="width:58px;height:58px;object-fit:cover;border-radius:7px;border:2px solid ${i===0?'var(--primary)':'var(--border)'};cursor:pointer;" onclick="this.closest('.mbg').querySelector('.mimg,img[style*=250]').src=this.src">`).join('')}</div>`:'';
+  const t=encodeURIComponent(`🔥 ${a.title}\n💰 ZMW ${fmt(a.price)}\n📍 ${a.location||'Zambia'}\n📞 ${a.phone}\n\nPosted on TG Marketing 🇿🇲`);
+  const shrRow=[
+    {c:'#25D366',n:'WhatsApp',i:'💬',u:`https://wa.me/?text=${t}`},
+    {c:'#1877F2',n:'Facebook',i:'📘',u:`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(location.href)}`},
+    {c:'#1DA1F2',n:'Twitter',i:'🐦',u:`https://twitter.com/intent/tweet?text=${t}`},
+    {c:'#E1306C',n:'Instagram',i:'📸',u:'https://www.instagram.com/'},
+    {c:'#0088CC',n:'Telegram',i:'✈️',u:`https://t.me/share/url?text=${t}`},
+    {c:'#000',n:'TikTok',i:'🎵',u:'https://www.tiktok.com/'},
+  ].map(b=>`<button class="shr-b" style="background:${b.c}" onclick="window.open('${b.u}','_blank');addReach('${id}',15)">${b.i} ${b.n}</button>`).join('');
+
+  document.getElementById('adModContent').innerHTML=`
+    ${imgH}
+    <div class="mbody">
+      ${thumbs}
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:8px;flex-wrap:wrap;">
+        <span style="font-size:11px;font-weight:700;text-transform:uppercase;color:${CAT_COLORS[a.cat]||'#94A3B8'}">${a.cat}</span>
+        ${a.isTGOwn?'<span class="bo">⭐ TG OWN</span>':a.plan==='prem'?'<span class="bh">🔥 HOT</span>':a.plan==='boost'?'<span class="bb">🚀 BOOST</span>':''}
+        <span style="font-size:11px;color:var(--muted);margin-left:auto;">📅 ${fmtD(a.date)}</span>
+      </div>
+      <div class="mtitle">${a.title}</div>
+      <div class="mprice">ZMW ${fmt(a.price)}</div>
+      <!-- REACH BOX -->
+      <div class="reach-box">
+        <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;">👁 People Reached</div>
+        <div class="reach-grid">
+          <div class="reach-item"><div class="reach-n">${fmt(Object.values(r.daily||{}).slice(-1)[0]||0)}</div><div class="reach-l">Today</div></div>
+          <div class="reach-item"><div class="reach-n">${fmt(Object.values(r.weekly||{}).slice(-1)[0]||0)}</div><div class="reach-l">This Week</div></div>
+          <div class="reach-item"><div class="reach-n">${fmt(Object.values(r.monthly||{}).slice(-1)[0]||0)}</div><div class="reach-l">This Month</div></div>
+          <div class="reach-item"><div class="reach-n">${fmt(r.total||0)}</div><div class="reach-l">All Time</div></div>
+        </div>
+      </div>
+      <div style="display:flex;gap:9px;flex-wrap:wrap;margin-bottom:13px;font-size:13px;">
+        <span style="background:var(--surface);padding:4px 10px;border-radius:20px;">✅ ${a.cond}</span>
+        <span style="background:var(--surface);padding:4px 10px;border-radius:20px;">📍 ${a.location||'Zambia'}</span>
+        <span style="background:var(--surface);padding:4px 10px;border-radius:20px;">⏱ ${dLeft(a)} days left</span>
+      </div>
+      <div class="mdesc">${a.desc}</div>
+      <div class="seller-c">
+        <div class="sav">${a.seller.charAt(0)}</div>
+        <div style="flex:1;"><div style="font-weight:700;font-size:14px;">${a.seller}</div><div style="font-size:12px;color:var(--muted);">📞 ${a.phone}</div></div>
+        <a href="https://wa.me/260${(a.phone||'').replace(/\D/g,'').slice(-9)}?text=Hi, I saw your ${encodeURIComponent(a.title)} on TG Marketing." target="_blank" class="btn btn-g btn-sm">💬 WhatsApp</a>
+      </div>
+      <div class="enq-f">
+        <h4>📩 Send Enquiry</h4>
+        <input id="en" placeholder="Your name" type="text">
+        <input id="eph" placeholder="Your phone" type="tel">
+        <textarea id="em" rows="2">I am interested in ${a.title}. Is it available?</textarea>
+        <button class="btn btn-p btn-sm" onclick="sendEnq('${a.id}')">📩 Send</button>
+      </div>
+      <div style="font-size:12px;font-weight:700;color:var(--muted);text-transform:uppercase;letter-spacing:.5px;margin-bottom:9px;">Share This Ad</div>
+      <div class="shr-row">${shrRow}</div>
+    </div>
+  `;
+  openMod('adMod');
+}
+
+function sendEnq(adId){
+  const n=document.getElementById('en').value.trim();
+  const ph=document.getElementById('eph').value.trim();
+  const m=document.getElementById('em').value.trim();
+  if(!n||!ph||!m){toast('⚠️ Fill in all enquiry fields.');return;}
+  const ad=ads.find(a=>a.id===adId);
+  enquiries.push({id:uid(),adId,adTitle:ad?.title||'',buyerName:n,buyerPhone:ph,msg:m,date:td()});
+  sv();cMod('adMod');openMod('enqMod');
+}
+
+// ── POST AD ──
+function sPlan(p){
+  selPlan=p;document.getElementById('pplan').value=p;
+  ['free','boost','prem'].forEach(x=>document.getElementById('pl-'+x).classList.toggle('sel',x===p));
+}
+function tSoc(el){el.classList.toggle('chk');}
+
+function subAd(){
+  const title=document.getElementById('pt').value.trim();
+  const cat=document.getElementById('pc').value;
+  const price=parseFloat(document.getElementById('pp').value);
+  const desc=document.getElementById('pd').value.trim();
+  if(!title||!cat||!price||!desc){toast('⚠️ Fill in all required fields.');return;}
+  const plats=[...document.querySelectorAll('.soc-o.chk')].map(e=>e.dataset.p);
+  const postedDate=td();
+  const ad={
+    id:uid(),title,cat,price,
+    cond:document.getElementById('pco').value,
+    location:document.getElementById('pl').value.trim()||'Zambia',
+    desc,seller:curUser.name,phone:curUser.phone||'',
+    emoji:document.getElementById('pe').value,
+    plan:selPlan,platforms:plats,photos:[...photos],
+    date:postedDate,expiresAt:addD(postedDate,PLAN_DAYS[selPlan]),
+    sellerId:curUser.id,isTGOwn:cat==='TG Own'&&curUser.role==='admin'
+  };
+  ads.unshift(ad);
+  addReach(ad.id,plats.length*50);
+  sv();photos=[];rPrev();
+  const t=encodeURIComponent(`🔥 ${ad.title}\n💰 ZMW ${fmt(ad.price)}\n📍 ${ad.location}\n📞 ${ad.phone}\n\nPosted on TG Marketing 🇿🇲`);
+  const shrBtns=[
+    {c:'#25D366',n:'WhatsApp',i:'💬',u:`https://wa.me/?text=${t}`},
+    {c:'#1877F2',n:'Facebook',i:'📘',u:`https://www.facebook.com/sharer/sharer.php`},
+    {c:'#1DA1F2',n:'Twitter/X',i:'🐦',u:`https://twitter.com/intent/tweet?text=${t}`},
+    {c:'#E1306C',n:'Instagram',i:'📸',u:'https://www.instagram.com/'},
+    {c:'#0088CC',n:'Telegram',i:'✈️',u:`https://t.me/share/url?text=${t}`},
+    {c:'#000',n:'TikTok',i:'🎵',u:'https://www.tiktok.com/'},
+    {c:'#0077B5',n:'LinkedIn',i:'💼',u:'https://www.linkedin.com/'},
+  ].map(b=>`<button class="shr-b" style="background:${b.c};width:100%;justify-content:center;font-size:14px;padding:11px;" onclick="window.open('${b.u}','_blank')">${b.i} Share on ${b.n}</button>`).join('');
+  document.getElementById('sucSub').textContent=`"${ad.title}" is live for ${PLAN_DAYS[selPlan]} days! Share it to reach more buyers.`;
+  document.getElementById('sucShare').innerHTML=shrBtns;
+  openMod('sucMod');clrPost();
+}
+
+function clrPost(){
+  ['pt','pp','pl','pd'].forEach(id=>{const e=document.getElementById(id);if(e)e.value='';});
+  document.getElementById('pc').value='';
+  document.getElementById('pco').value='Brand New';
+  document.getElementById('pe').value='📱';
+  document.querySelectorAll('.soc-o').forEach(e=>e.classList.remove('chk'));
+  document.querySelector('[data-p="WhatsApp"]')?.classList.add('chk');
+  photos=[];rPrev();sPlan('free');
+}
+
+// ── MY ADS ──
+function rMyAds(){
+  if(!curUser){goPage('home');return;}
+  const myAds=ads.filter(a=>a.sellerId===curUser.id);
+  document.getElementById('myAdsSub').textContent=`${myAds.length} ad${myAds.length!==1?'s':''} posted`;
+  const div=document.getElementById('myAdsList');
+  if(!myAds.length){
+    div.innerHTML=`<div class="empty-st"><div style="font-size:42px;margin-bottom:10px;">📋</div><div style="font-weight:700;margin-bottom:10px;">No ads yet</div><button class="btn btn-p" onclick="goPage('post')">Post Your First Ad</button></div>`;return;
+  }
+  div.innerHTML=myAds.map(a=>{
+    const exp=expired(a);const dl=dLeft(a);
+    const pct=Math.round(dl/PLAN_DAYS[a.plan]*100);
+    const r=totalReach(a.id);
+    return `<div class="myad-row">
+      <div style="font-size:${a.photos&&a.photos[0]?'0':'38px'};flex-shrink:0;">
+        ${a.photos&&a.photos[0]?`<img src="${a.photos[0]}" style="width:52px;height:52px;border-radius:10px;object-fit:cover;">`:`${a.emoji}`}
+      </div>
+      <div style="flex:1;min-width:180px;">
+        <div style="font-weight:700;font-size:14px;">${a.title}</div>
+        <div style="font-size:12px;color:var(--muted);margin-top:2px;">ZMW ${fmt(a.price)} · ${a.cat} · ${a.plan.toUpperCase()} · ${exp?'<span style="color:var(--danger)">EXPIRED</span>':`${dl}d left`}</div>
+        <div style="font-size:12px;color:var(--teal);margin-top:3px;">👁 ${fmt(r)} people reached</div>
+        <div class="exp-bar"><div class="exp-fill" style="width:${exp?0:pct}%;background:${dl>7?'var(--green)':dl>3?'var(--accent)':'var(--danger)'}"></div></div>
+      </div>
+      <div style="display:flex;gap:7px;flex-wrap:wrap;">
+        <button class="btn btn-o btn-sm" onclick="vAd('${a.id}')">👁 View</button>
+        <button class="btn btn-d btn-sm" onclick="delMyAd('${a.id}')">🗑 Delete</button>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function delMyAd(id){
+  const a=ads.find(x=>x.id===id);
+  if(!confirm(`Delete "${a?.title}"? Cannot be undone.`))return;
+  ads=ads.filter(x=>x.id!==id);sv();toast('🗑️ Ad deleted.');rMyAds();
+}
+
+// ── REPORTS ──
+function rReports(){
+  const alive=ads.filter(a=>!expired(a));
+  const totalR=alive.reduce((s,a)=>s+totalReach(a.id),0);
+  const todayKey=td();
+  const todayR=alive.reduce((s,a)=>s+(getReach(a.id).daily||{})[todayKey]||0,0);
+  const monthKey=td().slice(0,7);
+  const monthR=alive.reduce((s,a)=>s+(getReach(a.id).monthly||{})[monthKey]||0,0);
+  const yearR=alive.reduce((s,a)=>s+(getReach(a.id).yearly||{})[td().slice(0,4)]||0,0);
+
+  document.getElementById('repStats').innerHTML=`
+    <div class="rep-stat"><div class="rsl">Today\'s Reach</div><div class="rsv">${fmt(todayR)}</div><div class="rssub">People reached today</div></div>
+    <div class="rep-stat tl"><div class="rsl">Monthly Reach</div><div class="rsv">${fmt(monthR)}</div><div class="rssub">${monthKey}</div></div>
+    <div class="rep-stat gn"><div class="rsl">Yearly Reach</div><div class="rsv">${fmt(yearR)}</div><div class="rssub">${td().slice(0,4)}</div></div>
+    <div class="rep-stat ac"><div class="rsl">All Time Reach</div><div class="rsv">${fmt(totalR)}</div><div class="rssub">Since launch</div></div>
+    <div class="rep-stat sc"><div class="rsl">Total Ads</div><div class="rsv">${alive.length}</div><div class="rssub">${ads.filter(a=>expired(a)).length} expired</div></div>
+    <div class="rep-stat"><div class="rsl">Subscribers</div><div class="rsv">${subscribers.length}</div><div class="rssub">Email list</div></div>
+  `;
+
+  // Daily chart - last 7 days
+  const days=[];for(let i=6;i>=0;i--){const d=new Date();d.setDate(d.getDate()-i);days.push(d.toISOString().slice(0,10));}
+  const dayVals=days.map(d=>alive.reduce((s,a)=>s+(getReach(a.id).daily||{})[d]||0,0));
+  drawChart('chartDaily',days.map(d=>d.slice(5)),dayVals,'#FF4D00');
+
+  // Monthly chart - last 6 months
+  const months=[];for(let i=5;i>=0;i--){const d=new Date();d.setMonth(d.getMonth()-i);months.push(d.toISOString().slice(0,7));}
+  const moVals=months.map(m=>alive.reduce((s,a)=>s+(getReach(a.id).monthly||{})[m]||0,0));
+  drawChart('chartMonthly',months.map(m=>m.slice(5)),moVals,'#7C3AED');
+
+  // Subscribers list
+  document.getElementById('subsList').innerHTML=subscribers.length
+    ?`<div style="max-height:200px;overflow-y:auto;">${subscribers.map(s=>`
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;">
+        <div><div style="font-weight:600;">${s.name}</div><div style="font-size:11px;color:var(--muted);">${s.email} · ${s.phone||'—'}</div></div>
+        <span style="font-size:11px;color:var(--muted);">${fmtD(s.joinedAt)}</span>
+      </div>`).join('')}</div>
+      <div style="font-size:12px;color:var(--muted);margin-top:10px;">${subscribers.length} subscriber${subscribers.length!==1?'s':''} on email list</div>`
+    :`<div style="color:var(--muted);font-size:13px;padding:16px 0;">No subscribers yet. Members subscribe during registration.</div>`;
+
+  // Promo templates
+  const temps=[
+    {i:'🚀',t:'Boost Your Ad',d:'Encourage sellers to upgrade from Free to Boost or Premium plans.'},
+    {i:'💥',t:'Special Promotion',d:'Announce a special discount or limited-time offer on ad plans.'},
+    {i:'🆕',t:'New Category Launch',d:'Notify subscribers about a new product category on TG Marketing.'},
+    {i:'🔄',t:'Subscription Renewal',d:'Remind subscribers whose subscriptions are expiring soon.'},
+    {i:'👋',t:'Welcome New Members',d:'Warm welcome email to newly registered sellers.'},
+  ];
+  document.getElementById('promoTemplates').innerHTML=temps.map(t=>`
+    <div class="promo-temp"><div class="pt-icon">${t.i}</div><div class="pt-info"><h4>${t.t}</h4><p>${t.d}</p></div></div>
+  `).join('');
+}
+
+function drawChart(elId,labels,vals,color){
+  const el=document.getElementById(elId);if(!el)return;
+  const mx=Math.max(...vals,1);
+  el.innerHTML=labels.map((l,i)=>{
+    const pct=Math.round((vals[i]/mx)*100);
+    return `<div class="chart-bar-col">
+      <div class="chart-val">${vals[i]>=1000?(vals[i]/1000).toFixed(1)+'k':vals[i]}</div>
+      <div class="chart-bar" style="height:${Math.max(pct,4)}%;background:${color};"></div>
+      <div class="chart-label">${l}</div>
+    </div>`;
+  }).join('');
+}
+
+function sendRepEmail(){
+  if(!subscribers.length){document.getElementById('repSendResult').innerHTML='<span style="color:var(--danger);">No subscribers to send to.</span>';return;}
+  const type=document.getElementById('repType').value;
+  const msg=document.getElementById('repMsg').value.trim();
+  const alive=ads.filter(a=>!expired(a));
+  const totalR=alive.reduce((s,a)=>s+totalReach(a.id),0);
+  const typeLabels={daily:'Daily',weekly:'Weekly',monthly:'Monthly',yearly:'Yearly'};
+  // Simulate sending
+  setTimeout(()=>{
+    document.getElementById('repSendResult').innerHTML=`
+      <div style="background:rgba(16,185,129,.12);border:1px solid rgba(16,185,129,.3);border-radius:8px;padding:12px;font-size:13px;">
+        ✅ <strong>${typeLabels[type]} Report</strong> sent to <strong>${subscribers.length} subscriber${subscribers.length!==1?'s':''}!</strong><br>
+        📊 Report included: Total reach ${fmt(totalR)} · ${alive.length} active ads · ${new Set(alive.map(a=>a.seller)).size} sellers<br>
+        ${msg?`💬 Custom message: "${msg}"`:''}
+      </div>`;
+  },800);
+  document.getElementById('repSendResult').innerHTML='<span style="color:var(--muted);font-size:13px;">⏳ Sending...</span>';
+}
+
+function sendPromoEmail(){
+  if(!subscribers.length){toast('⚠️ No subscribers on email list.');return;}
+  const targ=document.getElementById('promoTarget').value;
+  const tpl=document.getElementById('promoTplSel').value;
+  const tplNames={boost:'Boost Your Ad',newcat:'New Category Launch',promo:'Special Promotion',renew:'Subscription Renewal Reminder',welcome:'Welcome New Members'};
+  const cnt=targ==='all'?subscribers.length:Math.ceil(subscribers.length*0.6);
+  toast(`📤 "${tplNames[tpl]}" email sent to ${cnt} subscriber${cnt!==1?'s':''}!`,4000);
+}
+
+// ── SUBSCRIBE ──
+function rSubscribe(){
+  const mySub=curUser?subs.find(s=>s.userId===curUser.id):null;
+  const renSec=document.getElementById('renewSec');
+  if(mySub&&!expired({expiresAt:mySub.expiresAt})){
+    const dl=dLeft({expiresAt:mySub.expiresAt});
+    renSec.innerHTML=`
+      <div class="card-title">🔄 Your Current Subscription</div>
+      <div style="background:rgba(16,185,129,.1);border:1px solid rgba(16,185,129,.3);border-radius:10px;padding:14px;margin-bottom:14px;font-size:13px;">
+        <strong>Plan:</strong> ${PKG_NAMES[mySub.pkg]||mySub.pkg} &nbsp;·&nbsp; <strong>Expires:</strong> ${fmtD(mySub.expiresAt)} &nbsp;·&nbsp; 
+        <strong style="color:${dl<7?'var(--danger)':'var(--green)'};">${dl} days remaining</strong>
+      </div>
+      ${dl<14?`<button class="btn btn-p" onclick="buyPkg('${mySub.pkg}',null)">🔄 Renew Now</button>`:'<div style="font-size:13px;color:var(--muted);">Renewal will be available 14 days before expiry.</div>'}
+    `;
+  } else {
+    renSec.innerHTML='';
+  }
+}
+
+function buyPkg(pkg,el){
+  selPkg=pkg;
+  if(!curUser){needAuth('subscribe');return;}
+  document.getElementById('paySection').style.display='block';
+  document.getElementById('payPkgName').textContent=PKG_NAMES[pkg]||pkg;
+  document.getElementById('payAmt').textContent=fmt(PKG_PRICES[pkg]||0);
+  document.getElementById('paySection').scrollIntoView({behavior:'smooth'});
+}
+
+function selMomo(el){
+  document.querySelectorAll('.momo-opt').forEach(x=>x.classList.remove('sel'));
+  el.classList.add('sel');
+  selMomoProvider=el.dataset.mm;
+}
+
+function proceedPayment(){
+  const num=document.getElementById('mmNum').value.trim();
+  const name=document.getElementById('mmName').value.trim();
+  if(!num){toast('⚠️ Enter your mobile money number.');return;}
+  if(!selPkg){toast('⚠️ No package selected.');return;}
+  // Simulate payment processing
+  toast('⏳ Processing payment...',2000);
+  setTimeout(()=>{
+    const startDate=td();
+    const expDate=addD(startDate,30);
+    const sub={id:uid(),userId:curUser.id,userName:curUser.name,pkg:selPkg,provider:selMomoProvider,phone:num,amount:PKG_PRICES[selPkg],startDate,expiresAt:expDate,status:'active'};
+    // Remove old sub
+    subs=subs.filter(s=>s.userId!==curUser.id);
+    subs.push(sub);
+    if(!subscribers.find(s=>s.email===curUser.email)){
+      subscribers.push({id:uid(),name:curUser.name,email:curUser.email,phone:curUser.phone,type:'subscriber',joinedAt:td()});
+    }
+    sv();
+    document.getElementById('paySuccMsg').textContent=`Payment of ZMW ${fmt(PKG_PRICES[selPkg])} via ${selMomoProvider} confirmed!`;
+    document.getElementById('paySuccDetail').innerHTML=`
+      <strong>Package:</strong> ${PKG_NAMES[selPkg]}<br>
+      <strong>Provider:</strong> ${selMomoProvider} (${num})<br>
+      <strong>Valid from:</strong> ${fmtD(startDate)}<br>
+      <strong>Valid until:</strong> ${fmtD(expDate)}<br>
+      <strong>Status:</strong> <span style="color:var(--green);font-weight:700;">✅ ACTIVE</span>
+    `;
+    cMod('paySuccMod');openMod('paySuccMod');
+    document.getElementById('paySection').style.display='none';
+    document.getElementById('mmNum').value='';document.getElementById('mmName').value='';
+  },2000);
+}
+
+// ── ADMIN ──
+function rAdmin(){
+  if(!curUser||curUser.role!=='admin'){goPage('home');return;}
+  const alive=ads.filter(a=>!expired(a));
+  const totalR=alive.reduce((s,a)=>s+totalReach(a.id),0);
+  const rev=subs.reduce((s,sub)=>s+(PKG_PRICES[sub.pkg]||0),0);
+  document.getElementById('adminStats').innerHTML=`
+    <div class="rep-stat"><div class="rsl">Total Ads</div><div class="rsv">${ads.length}</div></div>
+    <div class="rep-stat tl"><div class="rsl">Total Reach</div><div class="rsv">${fmt(totalR)}</div></div>
+    <div class="rep-stat gn"><div class="rsl">Sellers</div><div class="rsv">${users.length}</div></div>
+    <div class="rep-stat ac"><div class="rsl">Subscribers</div><div class="rsv">${subscribers.length}</div></div>
+    <div class="rep-stat sc"><div class="rsl">Active Subs</div><div class="rsv">${subs.filter(s=>!expired({expiresAt:s.expiresAt})).length}</div></div>
+    <div class="rep-stat"><div class="rsl">Revenue</div><div class="rsv">K${fmt(rev)}</div></div>
+  `;
+  document.getElementById('adminUsers').innerHTML=users.length
+    ?users.map(u=>`<div style="padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;display:flex;justify-content:space-between;">
+      <div><strong>${u.name}</strong><div style="font-size:11px;color:var(--muted);">${u.email} · ${u.phone}</div></div>
+      <span style="font-size:11px;color:var(--muted);">${fmtD(u.createdAt)}</span>
+    </div>`).join('')
+    :'<div style="color:var(--muted);font-size:13px;padding:12px 0;">No sellers yet.</div>';
+  document.getElementById('adminSubs').innerHTML=subs.length
+    ?subs.map(s=>`<div style="padding:9px 0;border-bottom:1px solid var(--border);font-size:13px;">
+      <div style="display:flex;justify-content:space-between;"><strong>${s.userName}</strong><span style="color:var(--accent);font-weight:700;">K${fmt(s.amount)}</span></div>
+      <div style="font-size:11px;color:var(--muted);">${PKG_NAMES[s.pkg]||s.pkg} · ${s.provider} · Exp: ${fmtD(s.expiresAt)}</div>
+    </div>`).join('')
+    :'<div style="color:var(--muted);font-size:13px;padding:12px 0;">No subscriptions yet.</div>';
+  const q=(document.getElementById('adminSrch')?.value||'').toLowerCase();
+  const list=ads.filter(a=>!q||a.title.toLowerCase().includes(q)||a.seller.toLowerCase().includes(q));
+  document.getElementById('adminTbl').innerHTML=list.map(a=>`<tr>
+    <td><strong>${a.title.slice(0,34)}${a.title.length>34?'…':''}</strong></td>
+    <td>${a.seller}</td>
+    <td style="color:${CAT_COLORS[a.cat]||'#94A3B8'};font-weight:700;">${a.cat}</td>
+    <td>K${fmt(a.price)}</td>
+    <td><span style="font-size:11px;font-weight:700;padding:2px 7px;border-radius:20px;background:${a.plan==='prem'?'rgba(250,204,21,.2)':a.plan==='boost'?'rgba(14,165,233,.2)':'rgba(255,255,255,.08)'};">${a.plan.toUpperCase()}</span></td>
+    <td style="color:var(--teal);">👁 ${fmt(totalReach(a.id))}</td>
+    <td style="color:${expired(a)?'var(--danger)':dLeft(a)<3?'var(--accent)':'var(--green)'};">${expired(a)?'EXPIRED':dLeft(a)+'d'}</td>
+    <td><button class="btn btn-d btn-sm" onclick="admDel('${a.id}')">🗑</button></td>
+  </tr>`).join('');
+}
+
+function admDel(id){
+  const a=ads.find(x=>x.id===id);
+  if(!confirm(`Admin: Delete "${a?.title}"?`))return;
+  ads=ads.filter(x=>x.id!==id);sv();toast('🗑️ Removed.');rAdmin();
+}
+
+function animN(id,target){
+  const el=document.getElementById(id);if(!el)return;
+  let n=0;const step=Math.max(1,Math.ceil(target/22));
+  const iv=setInterval(()=>{n=Math.min(n+step,target);el.textContent=n>=1000?(n/1000).toFixed(1)+'k+':n+(target>99?'+':'');if(n>=target)clearInterval(iv);},40);
+}
+
+// ── INIT ──
+seed();
+if(curUser)updHdr();else updHdr();
+rFeatured();rListings();
+
+</script>
+</body>
+</html>
